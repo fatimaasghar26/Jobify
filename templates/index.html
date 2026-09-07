@@ -7,8 +7,16 @@
   <title>Jobify - Jobs in Pakistan</title>
   <link rel="stylesheet" href="/static/style.css">
   <script>
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+
     function toggleTheme() {
       document.documentElement.classList.toggle("dark");
+      localStorage.setItem(
+        "theme",
+        document.documentElement.classList.contains("dark") ? "dark" : "light"
+      );
     }
   </script>
 </head>
