@@ -1,17 +1,18 @@
 from flask import Flask, render_template, request
 import sqlite3
+import os
 from datetime import datetime
 
 app = Flask(__name__)
 
 JOBS_PER_PAGE = 9
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jobs.db")
 
 
 def get_jobs(category, search, page):
 
-    conn = sqlite3.connect("jobs.db")
+    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
     cursor = conn.cursor()
-
     query = """
         SELECT title, company, location, category,
                deadline, link, salary
