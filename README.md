@@ -33,9 +33,10 @@ Jobify/
 │
 ├── app.py
 ├── jobs.db
-├── scraper_mustakbil.py
-├── scraper_remoteok.py
-├── delete_jobs.py
+├── scrape_mustakbil.py
+├── scrape_remoteok.py
+├── create_db.py
+├── requirements.txt
 │
 ├── templates/
 │   ├── index.html
@@ -64,13 +65,13 @@ playwright install
 Run the Mustakbil scraper:
 
 ```bash
-python scraper_mustakbil.py
+python scrape_mustakbil.py
 ```
 
 Run the Remote OK scraper:
 
 ```bash
-python scraper_remoteok.py
+python scrape_remoteok.py
 ```
 
 ### 3. Start the Flask application
