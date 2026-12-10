@@ -73,6 +73,7 @@ def home():
     category = request.args.get("category", "All")
     search = request.args.get("search", "")
     page = request.args.get("page", 1, type=int)
+    page = max(1, min(page, 100000))
     jobs, total_jobs = get_jobs(category, search, page)
     jobs_with_days = []
     for job in jobs:

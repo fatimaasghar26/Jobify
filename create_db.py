@@ -4,7 +4,7 @@ conn = sqlite3.connect("jobs.db")
 cursor = conn.cursor()
 
 cursor.execute("""
-CREATE TABLE jobs (
+CREATE TABLE IF NOT EXISTS jobs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT,
     company TEXT,

@@ -46,11 +46,11 @@ for job in jobs:
         salary = "Not disclosed"
 
     cursor.execute("""
-        INSERT INTO jobs (title, company, location, category, deadline, link, salary, source)
+        INSERT OR IGNORE INTO jobs (title, company, location, category, deadline, link, salary, source)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     """, (position, job.get("company", ""), location, category, "N/A",
           job.get("url") or job.get("apply_url", ""), salary, "RemoteOK"))
-    inserted += 1
+    inserted += cursor.rowcount
 
 conn.commit()
 conn.close()

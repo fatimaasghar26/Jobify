@@ -36,9 +36,9 @@
       <input type="text" name="search" placeholder="Search jobs..." value="{{ search_query }}">
       <select name="category">
         <option value="All">All Categories</option>
-        <option value="Internship">Internship</option>
-        <option value="Part-time">Part-time</option>
-        <option value="Entry-level">Entry-level</option>
+        <option value="Internship" {% if selected_category == "Internship" %}selected{% endif %}>Internship</option>
+        <option value="Part-time" {% if selected_category == "Part-time" %}selected{% endif %}>Part-time</option>
+        <option value="Entry-level" {% if selected_category == "Entry-level" %}selected{% endif %}>Entry-level</option>
       </select>
       <button type="submit">Search</button>
     </form>
